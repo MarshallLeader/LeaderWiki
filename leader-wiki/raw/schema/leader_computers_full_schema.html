@@ -1,0 +1,164 @@
+
+<style>
+#erd { padding: 1rem 0; }
+#erd svg { width: 100%; }
+</style>
+<div id="erd"></div>
+<script type="module">
+import mermaid from 'https://esm.sh/mermaid@11/dist/mermaid.esm.min.mjs';
+const dark = matchMedia('(prefers-color-scheme: dark)').matches;
+await document.fonts.ready;
+mermaid.initialize({
+  startOnLoad: false,
+  theme: 'base',
+  fontFamily: '"Anthropic Sans", sans-serif',
+  themeVariables: {
+    darkMode: dark,
+    fontSize: '13px',
+    fontFamily: '"Anthropic Sans", sans-serif',
+    lineColor: dark ? '#9c9a92' : '#73726c',
+    textColor: dark ? '#c2c0b6' : '#3d3d3a',
+  },
+});
+
+const diagram = `erDiagram
+  PRODUCT_CATEGORY {
+    uuid id PK
+    string name
+    string slug
+  }
+  PRODUCT {
+    uuid id PK
+    uuid category_id FK
+    string sku
+    string name
+    string system_code
+    boolean is_configurable
+    decimal rrp_inc_gst
+    decimal dbp_ex_gst
+    jsonb specs
+    boolean is_active
+    timestamp created_at
+  }
+  PRODUCT_IMAGE {
+    uuid id PK
+    uuid product_id FK
+    string url
+    string alt_text
+    string context
+    int sort_order
+    boolean is_primary
+  }
+  OPTION_GROUP {
+    uuid id PK
+    uuid product_id FK
+    string name
+    string slug
+    int sort_order
+    boolean is_required
+  }
+  OPTION_ITEM {
+    uuid id PK
+    uuid option_group_id FK
+    string part_num
+    string name
+    boolean is_default
+    int available_stock
+    decimal dbp_delta_ex_gst
+    decimal rrp_delta_inc_gst
+    boolean is_active
+  }
+  PRODUCT_VARIANT {
+    uuid id PK
+    uuid product_id FK
+    string sku
+    jsonb selected_options
+    decimal final_dbp_ex_gst
+    decimal final_rrp_inc_gst
+    boolean is_active
+    timestamp created_at
+  }
+  PRICING_TIER {
+    uuid id PK
+    string name
+    string code
+    text description
+  }
+  PRICING_TIER_RULE {
+    uuid id PK
+    uuid pricing_tier_id FK
+    uuid product_id FK
+    uuid category_id FK
+    string discount_type
+    decimal discount_value
+    int min_quantity
+  }
+  SUPPORT_ASSET {
+    uuid id PK
+    uuid category_id FK
+    string title
+    string asset_type
+    string version
+    string file_url
+    string os_compatibility
+    timestamp released_at
+    boolean is_active
+  }
+  RESELLER {
+    uuid id PK
+    uuid pricing_tier_id FK
+    string company_name
+    string slug
+    string contact_email
+    string phone
+    text address
+    string region
+    string state
+    boolean is_active
+  }
+  RESELLER_CATEGORY {
+    uuid reseller_id FK
+    uuid category_id FK
+  }
+
+  PRODUCT_CATEGORY ||--o{ PRODUCT : "contains"
+  PRODUCT ||--o{ PRODUCT_IMAGE : "has"
+  PRODUCT ||--o{ OPTION_GROUP : "has"
+  OPTION_GROUP ||--o{ OPTION_ITEM : "contains"
+  PRODUCT ||--o{ PRODUCT_VARIANT : "generates"
+  PRODUCT_CATEGORY ||--o{ SUPPORT_ASSET : "has assets for"
+  PRICING_TIER ||--o{ PRICING_TIER_RULE : "defines"
+  PRICING_TIER ||--o{ RESELLER : "assigned to"
+  PRODUCT ||--o{ PRICING_TIER_RULE : "subject to"
+  PRODUCT_CATEGORY ||--o{ PRICING_TIER_RULE : "subject to"
+  RESELLER ||--o{ RESELLER_CATEGORY : "authorised for"
+  PRODUCT_CATEGORY ||--o{ RESELLER_CATEGORY : "sold via"
+`;
+
+const { svg } = await mermaid.render('erd-svg', diagram);
+document.getElementById('erd').innerHTML = svg;
+
+document.querySelectorAll('#erd svg.erDiagram .node').forEach(node => {
+  const firstPath = node.querySelector('path[d]');
+  if (!firstPath) return;
+  const d = firstPath.getAttribute('d');
+  const nums = d.match(/-?[\d.]+/g)?.map(Number);
+  if (!nums || nums.length < 8) return;
+  const xs = [nums[0], nums[2], nums[4], nums[6]];
+  const ys = [nums[1], nums[3], nums[5], nums[7]];
+  const x = Math.min(...xs), y = Math.min(...ys);
+  const w = Math.max(...xs) - x, h = Math.max(...ys) - y;
+  const rect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+  rect.setAttribute('x', x); rect.setAttribute('y', y);
+  rect.setAttribute('width', w); rect.setAttribute('height', h);
+  rect.setAttribute('rx', '8');
+  for (const a of ['fill', 'stroke', 'stroke-width', 'class', 'style']) {
+    if (firstPath.hasAttribute(a)) rect.setAttribute(a, firstPath.getAttribute(a));
+  }
+  firstPath.replaceWith(rect);
+});
+
+document.querySelectorAll('#erd svg.erDiagram .row-rect-odd path, #erd svg.erDiagram .row-rect-even path').forEach(p => {
+  p.setAttribute('stroke', 'none');
+});
+</script>

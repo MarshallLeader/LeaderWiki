@@ -1,0 +1,245 @@
+
+<style>
+* { box-sizing: border-box; }
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border-width:0}
+body { margin: 0; }
+.wrap { padding: 1rem 0; font-family: var(--font-mono); font-size: 13px; color: var(--color-text-primary); }
+.tree-line { display: flex; align-items: baseline; gap: 0; padding: 2px 0; cursor: default; border-radius: 4px; padding: 3px 6px; transition: background .1s; }
+.tree-line:hover { background: var(--color-background-secondary); }
+.tree-line.clickable { cursor: pointer; }
+.indent { color: var(--color-text-tertiary); user-select: none; white-space: pre; }
+.icon { width: 18px; flex-shrink: 0; font-size: 12px; }
+.name { color: var(--color-text-primary); }
+.name.folder { font-weight: 500; }
+.name.file { color: var(--color-text-secondary); }
+.name.important { color: var(--color-text-success); font-weight: 500; }
+.name.config { color: var(--color-text-warning); }
+.name.doc { color: var(--color-text-info); }
+.comment { margin-left: 10px; font-size: 11px; color: var(--color-text-tertiary); font-family: var(--font-sans); }
+.section-gap { height: 8px; }
+.badge {
+  margin-left: 8px;
+  font-size: 10px;
+  font-family: var(--font-sans);
+  padding: 1px 6px;
+  border-radius: 10px;
+  font-weight: 500;
+}
+.badge.new { background: var(--color-background-success); color: var(--color-text-success); }
+.badge.key { background: var(--color-background-danger); color: var(--color-text-danger); }
+.badge.cms { background: var(--color-background-info); color: var(--color-text-info); }
+</style>
+
+<div class="wrap">
+<h2 class="sr-only">Recommended project directory structure for a Next.js and Sanity monorepo for the Leader Computers website redesign.</h2>
+
+<div class="tree-line clickable" onclick="sendPrompt('What goes in the root package.json for a Next.js Sanity monorepo?')">
+  <span class="indent"></span>
+  <span class="name folder">leader-online/</span>
+  <span class="comment">← root of your GitHub repo</span>
+</div>
+
+<div class="tree-line clickable" onclick="sendPrompt('What should a CLAUDE.md file contain for the Leader Online project?')">
+  <span class="indent">├── </span>
+  <span class="name doc">CLAUDE.md</span>
+  <span class="badge key">required by John</span>
+</div>
+<div class="tree-line clickable" onclick="sendPrompt('What should a README.md contain for the Leader Online project?')">
+  <span class="indent">├── </span>
+  <span class="name doc">README.md</span>
+  <span class="badge key">required by John</span>
+</div>
+<div class="tree-line">
+  <span class="indent">├── </span>
+  <span class="name config">.gitignore</span>
+  <span class="comment">← node_modules, .env files, .next</span>
+</div>
+<div class="tree-line">
+  <span class="indent">├── </span>
+  <span class="name config">package.json</span>
+  <span class="comment">← monorepo root, workspaces config</span>
+</div>
+
+<div class="section-gap"></div>
+
+<div class="tree-line clickable" onclick="sendPrompt('Walk me through setting up the Next.js web directory for the Leader Online project from scratch')">
+  <span class="indent">├── </span>
+  <span class="name folder">web/</span>
+  <span class="comment">← your Next.js frontend</span>
+</div>
+<div class="tree-line">
+  <span class="indent">│   ├── </span>
+  <span class="name folder">app/</span>
+  <span class="comment">← Next.js App Router pages</span>
+</div>
+<div class="tree-line">
+  <span class="indent">│   │   ├── </span>
+  <span class="name folder">page.tsx</span>
+  <span class="comment">← homepage /</span>
+</div>
+<div class="tree-line">
+  <span class="indent">│   │   ├── </span>
+  <span class="name folder">products/</span>
+</div>
+<div class="tree-line">
+  <span class="indent">│   │   │   ├── </span>
+  <span class="name folder">page.tsx</span>
+  <span class="comment">← /products listing</span>
+</div>
+<div class="tree-line">
+  <span class="indent">│   │   │   └── </span>
+  <span class="name folder">[slug]/page.tsx</span>
+  <span class="comment">← /products/sce4-b1 dynamic route</span>
+</div>
+<div class="tree-line">
+  <span class="indent">│   │   ├── </span>
+  <span class="name folder">compare/page.tsx</span>
+  <span class="comment">← /compare</span>
+</div>
+<div class="tree-line">
+  <span class="indent">│   │   ├── </span>
+  <span class="name folder">reseller/page.tsx</span>
+  <span class="comment">← /reseller lead capture</span>
+</div>
+<div class="tree-line">
+  <span class="indent">│   │   ├── </span>
+  <span class="name folder">dealers/page.tsx</span>
+  <span class="comment">← /dealers locator</span>
+</div>
+<div class="tree-line">
+  <span class="indent">│   │   └── </span>
+  <span class="name folder">layout.tsx</span>
+  <span class="comment">← root layout, nav, footer</span>
+</div>
+
+<div class="section-gap"></div>
+
+<div class="tree-line clickable" onclick="sendPrompt('What goes in the components folder for the Leader Online Next.js project — how should I organise components?')">
+  <span class="indent">│   ├── </span>
+  <span class="name folder">components/</span>
+  <span class="comment">← reusable UI components</span>
+</div>
+<div class="tree-line">
+  <span class="indent">│   │   ├── </span>
+  <span class="name folder">ui/</span>
+  <span class="comment">← buttons, cards, inputs, badges</span>
+</div>
+<div class="tree-line">
+  <span class="indent">│   │   ├── </span>
+  <span class="name folder">layout/</span>
+  <span class="comment">← Navbar, Footer, MobileMenu</span>
+</div>
+<div class="tree-line">
+  <span class="indent">│   │   ├── </span>
+  <span class="name folder">product/</span>
+  <span class="comment">← ProductCard, ProductGrid, Configurator, CompareBar</span>
+</div>
+<div class="tree-line">
+  <span class="indent">│   │   └── </span>
+  <span class="name folder">reseller/</span>
+  <span class="comment">← LeadCaptureForm, DealerMap, DealerCard</span>
+</div>
+
+<div class="section-gap"></div>
+
+<div class="tree-line">
+  <span class="indent">│   ├── </span>
+  <span class="name folder">lib/</span>
+  <span class="comment">← shared utilities and helpers</span>
+</div>
+<div class="tree-line clickable" onclick="sendPrompt('How do I set up the Sanity client in a Next.js project — what goes in lib/sanity.ts?')">
+  <span class="indent">│   │   ├── </span>
+  <span class="name important">sanity.ts</span>
+  <span class="badge cms">Sanity client</span>
+</div>
+<div class="tree-line clickable" onclick="sendPrompt('What are GROQ queries and how do I write them to fetch products from Sanity in Next.js?')">
+  <span class="indent">│   │   ├── </span>
+  <span class="name important">queries.ts</span>
+  <span class="badge cms">GROQ queries</span>
+</div>
+<div class="tree-line">
+  <span class="indent">│   │   └── </span>
+  <span class="name file">utils.ts</span>
+  <span class="comment">← formatting helpers, price display etc</span>
+</div>
+
+<div class="section-gap"></div>
+
+<div class="tree-line">
+  <span class="indent">│   ├── </span>
+  <span class="name folder">types/</span>
+  <span class="comment">← TypeScript interfaces</span>
+</div>
+<div class="tree-line clickable" onclick="sendPrompt('What TypeScript types do I need for a Leader Computers product in Next.js — what does the Product type look like?')">
+  <span class="indent">│   │   ├── </span>
+  <span class="name important">product.ts</span>
+  <span class="comment">← Product, Variant, Spec types</span>
+</div>
+<div class="tree-line">
+  <span class="indent">│   │   └── </span>
+  <span class="name file">reseller.ts</span>
+  <span class="comment">← Lead, Dealer types</span>
+</div>
+
+<div class="section-gap"></div>
+
+<div class="tree-line">
+  <span class="indent">│   ├── </span>
+  <span class="name config">.env.local</span>
+  <span class="comment">← Sanity project ID, dataset — never commit this</span>
+</div>
+<div class="tree-line">
+  <span class="indent">│   ├── </span>
+  <span class="name config">next.config.ts</span>
+</div>
+<div class="tree-line">
+  <span class="indent">│   ├── </span>
+  <span class="name config">tailwind.config.ts</span>
+</div>
+<div class="tree-line">
+  <span class="indent">│   └── </span>
+  <span class="name config">tsconfig.json</span>
+</div>
+
+<div class="section-gap"></div>
+
+<div class="tree-line clickable" onclick="sendPrompt('Walk me through setting up the Sanity studio directory for the Leader Online project from scratch')">
+  <span class="indent">└── </span>
+  <span class="name folder">studio/</span>
+  <span class="comment">← your Sanity CMS</span>
+</div>
+<div class="tree-line">
+  <span class="indent">    ├── </span>
+  <span class="name folder">schemas/</span>
+  <span class="comment">← your content models — built after scrape</span>
+</div>
+<div class="tree-line clickable" onclick="sendPrompt('What does a Sanity schema look like for a Leader Computers product — walk me through building product.ts in the schemas folder')">
+  <span class="indent">    │   ├── </span>
+  <span class="name important">product.ts</span>
+  <span class="badge new">schema first</span>
+</div>
+<div class="tree-line">
+  <span class="indent">    │   ├── </span>
+  <span class="name important">category.ts</span>
+  <span class="badge new">schema first</span>
+</div>
+<div class="tree-line">
+  <span class="indent">    │   ├── </span>
+  <span class="name important">variant.ts</span>
+  <span class="badge new">schema first</span>
+</div>
+<div class="tree-line">
+  <span class="indent">    │   └── </span>
+  <span class="name important">dealer.ts</span>
+  <span class="badge new">schema first</span>
+</div>
+<div class="tree-line">
+  <span class="indent">    ├── </span>
+  <span class="name file">sanity.config.ts</span>
+</div>
+<div class="tree-line">
+  <span class="indent">    └── </span>
+  <span class="name config">package.json</span>
+</div>
+
+</div>

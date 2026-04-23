@@ -1,0 +1,220 @@
+{
+  "main": {
+    "id": "ec724a075dcdb11c",
+    "type": "split",
+    "children": [
+      {
+        "id": "bfd6898a4b4b08dd",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "7a9d91f98dcff8cc",
+            "type": "leaf",
+            "state": {
+              "type": "graph",
+              "state": {},
+              "icon": "lucide-git-fork",
+              "title": "Graph view"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "3b690e82100386ed",
+    "type": "split",
+    "children": [
+      {
+        "id": "8caf8405cb761ada",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "00122000a14d16cf",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical",
+                "autoReveal": false
+              },
+              "icon": "lucide-folder-closed",
+              "title": "Files"
+            }
+          },
+          {
+            "id": "3070946deffe588e",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              },
+              "icon": "lucide-search",
+              "title": "Search"
+            }
+          },
+          {
+            "id": "041d401aaa1a2b7e",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {},
+              "icon": "lucide-bookmark",
+              "title": "Bookmarks"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 200
+  },
+  "right": {
+    "id": "6a0e6c26766cfefd",
+    "type": "split",
+    "children": [
+      {
+        "id": "34bb4caeb3455724",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "1a5d7ad64d4db288",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "file": "log.md",
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "Backlinks for log"
+            }
+          },
+          {
+            "id": "9039f1582fcf67bb",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "file": "log.md",
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-going-out",
+              "title": "Outgoing links from log"
+            }
+          },
+          {
+            "id": "2d01c061ae660ddf",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "Tags"
+            }
+          },
+          {
+            "id": "659930cf04f688a1",
+            "type": "leaf",
+            "state": {
+              "type": "all-properties",
+              "state": {
+                "sortOrder": "frequency",
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-archive",
+              "title": "All properties"
+            }
+          },
+          {
+            "id": "8987e802565394f1",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "file": "log.md",
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "Outline of log"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300,
+    "collapsed": true
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "switcher:Open quick switcher": false,
+      "graph:Open graph view": false,
+      "canvas:Create new canvas": false,
+      "daily-notes:Open today's daily note": false,
+      "templates:Insert template": false,
+      "command-palette:Open command palette": false,
+      "bases:Create new base": false
+    }
+  },
+  "active": "7a9d91f98dcff8cc",
+  "lastOpenFiles": [
+    "wiki/project-timeline.md",
+    "wiki/open-questions.md",
+    "log.md.tmp.8900.1776818945942",
+    "wiki/project-timeline.md.tmp.8900.1776818925491",
+    "wiki/project-timeline.md.tmp.8900.1776818910491",
+    "wiki/project-timeline.md.tmp.8900.1776818901153",
+    "wiki/project-timeline.md.tmp.8900.1776818893638",
+    "wiki/project-timeline.md.tmp.8900.1776818887479",
+    "wiki/project-timeline.md.tmp.8900.1776818878370",
+    "wiki/project-timeline.md.tmp.8900.1776818871494",
+    "wiki/project-timeline.md.tmp.8900.1776818863087",
+    "wiki/project-timeline.md.tmp.8900.1776818852139",
+    "wiki/decision/005-selected-options-shape.md",
+    "wiki/decision/006-downloads-auth.md",
+    "wiki/features/pricing-tiers.md",
+    "raw/decisions/ai-studio-concept-md.md",
+    "wiki-page-name.md",
+    "wiki/schema/product.md",
+    "CLAUDE.md",
+    "wiki/decision/008-reseller-handoff-model.md",
+    "wiki/decision/001-sanity-for-content.md",
+    "wiki/features/reseller-finder.md",
+    "wiki/decision/004-reseller-geo-routing.md",
+    "wiki/schema/reseller.md",
+    "wiki/schema/support-assets.md",
+    "wiki/site/products-current.md",
+    "raw/site/ss45_custom.md",
+    "raw/site/SV558_CUSTOM.md",
+    "raw/site/SV561_CUSTOM.md",
+    "raw/site/SV772_CUSTOM.md",
+    "raw/site/SN17-i5_CUSTOM.md",
+    "raw/site/SN17-i7_CUSTOM.md",
+    "overview.md",
+    "wiki/features/support-downloads.md",
+    "wiki/decision/002-pricing-in-backend.md"
+  ]
+}

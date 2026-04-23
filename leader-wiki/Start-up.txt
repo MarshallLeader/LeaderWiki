@@ -1,0 +1,3 @@
+Read CLAUDE.md, then wiki/index.md, then wiki/log.md. 
+Get up to speed on the Leader Computers project and tell me 
+where we left off.
